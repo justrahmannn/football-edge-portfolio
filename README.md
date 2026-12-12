@@ -2,7 +2,7 @@
 
 **Rahman Aghazada | Computer Science student | AI-assisted backend development**
 
-A personal football analytics project designed to automate match-data ingestion, organize historical statistics and support reproducible statistical analysis. This repository is a public technical case study of an application under active development.
+A personal football analytics project designed to automate match-data ingestion, organize historical statistics and support reproducible statistical analysis. **This repository is a simplified public demo of the original Football Edge Analyzer. The main application remains private. This separate demo was created to showcase backend engineering, architecture, tests and AI-assisted development without exposing private implementation.**
 
 ## Motivation
 
@@ -57,6 +57,26 @@ I use AI coding agents to help break down engineering tasks, propose implementat
 
 ## Repository scope
 
-The original application remains private. This portfolio contains a high-level technical overview only; it does not include private source code, credentials, datasets or deployment configuration. It is not a runnable release.
+The original application remains private. This demo contains newly written illustrative code and synthetic fixtures, not copied private source, credentials or real datasets. The original project uses PostgreSQL; this demo uses in-memory H2 and Flyway for easy local setup. The demo does not implement the full ingestion or prediction pipeline.
 
 [LinkedIn](https://www.linkedin.com/in/rhman-aghazad/)
+
+## Run the public demo
+
+Requires Java 21 and Maven 3.9+.
+
+```bash
+mvn verify
+mvn spring-boot:run
+```
+
+Open http://localhost:8080 for the demo interface.
+
+| Endpoint | Purpose |
+| --- | --- |
+| GET /api/demo/fixtures | List three synthetic fixtures |
+| GET /api/demo/summary?before=2026-01-03 | Summarize matches strictly before the cutoff |
+
+Expected sample response: `{"matches":2,"averageGoals":1.5,"bothTeamsScored":1}`.
+
+The demo includes controller, service, JPA repository, Flyway migration, unit tests and HTTP integration tests. See [AI workflow](docs/AI-WORKFLOW.md) and the Actions tab for CI status. The public demo code was prepared with AI assistance; its test results should be checked before presenting it as verified.
